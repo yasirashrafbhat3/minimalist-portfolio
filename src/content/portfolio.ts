@@ -55,6 +55,7 @@ export type Project = {
   statusNote?: string;
   tags: string[];
   github?: string;
+  liveUrl?: string;
 };
 
 export const projects: Project[] = [
@@ -76,6 +77,7 @@ export const projects: Project[] = [
       "40/40 Pytest tests passing. Live dashboard deployed on Render: expense-auditor-dashboard.onrender.com",
     tags: ["Python", "FastAPI", "Scikit-learn", "Pandas", "JavaScript", "Render"],
     github: "https://github.com/yasirashrafbhat3/corporate-expense-anomaly-auditor",
+    liveUrl: "https://expense-auditor-dashboard.onrender.com/",
   },
   {
     title: "MiniRAG — Local Knowledge Base Assistant",

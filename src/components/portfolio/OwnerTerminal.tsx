@@ -20,6 +20,7 @@ export function OwnerTerminal({ customProjects, onProjectsChange }: Props) {
   const [statusNote, setStatusNote] = useState("");
   const [tags, setTags] = useState("");
   const [github, setGithub] = useState("");
+  const [liveUrl, setLiveUrl] = useState("");
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -67,6 +68,7 @@ export function OwnerTerminal({ customProjects, onProjectsChange }: Props) {
           .map((t) => t.trim())
           .filter(Boolean),
         ...(github.trim() ? { github: github.trim() } : {}),
+        ...(liveUrl.trim() ? { liveUrl: liveUrl.trim() } : {}),
       };
       const res = await saveCustomProject({ data: { code, project } });
       if (res.ok && res.projects) {
@@ -76,6 +78,7 @@ export function OwnerTerminal({ customProjects, onProjectsChange }: Props) {
         setStatusNote("");
         setTags("");
         setGithub("");
+        setLiveUrl("");
       } else {
         setError(res.error ?? "Could not save project.");
       }
@@ -191,6 +194,12 @@ export function OwnerTerminal({ customProjects, onProjectsChange }: Props) {
                     value={github}
                     onChange={(e) => setGithub(e.target.value)}
                     placeholder="GitHub URL (optional)"
+                    className="w-full rounded border border-neutral-800 bg-black px-3 py-2 text-xs outline-none focus:border-orange-500"
+                  />
+                  <input
+                    value={liveUrl}
+                    onChange={(e) => setLiveUrl(e.target.value)}
+                    placeholder="Live Demo URL (optional)"
                     className="w-full rounded border border-neutral-800 bg-black px-3 py-2 text-xs outline-none focus:border-orange-500"
                   />
                   {error && <p className="text-xs text-red-400">{error}</p>}

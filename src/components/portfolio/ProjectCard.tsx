@@ -1,4 +1,4 @@
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowUpRight, ExternalLink, Github } from "lucide-react";
 import type { Project } from "@/content/portfolio";
 import { cn } from "@/lib/utils";
 
@@ -40,7 +40,19 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
         ))}
       </ul>
 
-      <div className="mt-auto pt-8">
+      <div className="mt-auto flex flex-wrap items-center gap-5 pt-8">
+        {project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm font-medium text-primary transition-colors hover:text-primary/80"
+          >
+            <ExternalLink className="size-4" />
+            Live Demo
+            <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+        )}
         {project.github ? (
           <a
             href={project.github}
@@ -53,7 +65,9 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
             <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         ) : (
-          <span className="text-sm text-muted-foreground">No public repository yet</span>
+          !project.liveUrl && (
+            <span className="text-sm text-muted-foreground">No public repository yet</span>
+          )
         )}
       </div>
     </article>
