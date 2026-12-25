@@ -66,6 +66,7 @@ export const projects: Project[] = [
     status: "Completed",
     statusNote:
       "11/11 Pytest tests passing. FastAPI backend deployed on Render & React frontend on Vercel.",
+    liveUrl: "https://library-ai-liart.vercel.app/",
     tags: ["Python", "FastAPI", "FAISS", "Gemini API", "React", "Render", "Vercel"],
   },
   {
